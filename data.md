@@ -68,6 +68,15 @@ maintainer: ntuaha
 ```json
 [
   {
+    "type": "Project",
+    "year": "2026",
+    "title": "Super Mario Bros. in 88.8 Seconds, Explained Instruction by Instruction",
+    "description": "Recovered the button presses of a viral run from its video, replayed them in an emulator, and traced how game data becomes code. Includes a video lesson and source code.",
+    "url": "https://ntuaha.github.io/mario_speedrun_2026/",
+    "featured": true,
+    "sourceId": "S6"
+  },
+  {
     "type": "Conference Paper",
     "year": "2025",
     "title": "Concept-Based RAG Models: A High-Accuracy Fact Retrieval Approach",
@@ -308,6 +317,12 @@ maintainer: ntuaha
     "title": "Personal curated list (books, games, movies, travel)",
     "url": "https://ntuaha.github.io/",
     "accessed": "2026-02-21"
+  },
+  {
+    "id": "S6",
+    "title": "mario_speedrun_2026 source code",
+    "url": "https://github.com/ntuaha/mario_speedrun_2026",
+    "accessed": "2026-12-25"
   }
 ]
 ```

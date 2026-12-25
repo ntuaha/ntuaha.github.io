@@ -75,6 +75,7 @@
 
 <script setup>
 import { computed, nextTick, ref } from 'vue';
+import marioAceImage from '../assets/showcase/mario-ace-hero.jpg';
 import stockImage from '../assets/showcase/stock-hero.jpg';
 import vicImage from '../assets/showcase/vic-hero.jpg';
 import aiOverviewImage from '../assets/showcase/ai-overview-hero.jpg';
@@ -112,6 +113,20 @@ import corruptionLawImage from '../assets/showcase/reading-corruption-law.jpg';
 import ahaInsightImage from '../assets/showcase/reading-aha-insight.jpg';
 
 const sites = [
+  {
+    id: 'mario-ace',
+    kind: 'Research',
+    category: 'Featured Research',
+    imageMode: 'Emulator capture',
+    title: '瑪利歐 88.8 秒破關',
+    description: '從流傳影片反推按鍵並在模擬器重現，逐指令說明 CPU 如何把遊戲座標當成程式，再由兩支手把帶到結局。',
+    url: 'https://ntuaha.github.io/mario_speedrun_2026/',
+    cta: 'Open',
+    image: marioAceImage,
+    accent: '#ffd23f',
+    focusPosition: 'center',
+    tags: ['Reverse Engineering', '6502', 'ACE']
+  },
   {
     id: 'stock',
     kind: 'Product',
