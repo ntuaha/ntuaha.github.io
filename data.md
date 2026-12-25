@@ -12,7 +12,7 @@ maintainer: ntuaha
 {
   "name": "林鉦育",
   "englishName": "aha",
-  "title": "Senior Engineering Manager & PhD Student",
+  "title": "Senior Engineering Manager & PhD Candidate",
   "subtitle": "FinTech, AI, and Software Engineering",
   "email": "ntuaha@gmail.com",
   "profileImage": "./assets/aha.jpg"
@@ -55,7 +55,7 @@ maintainer: ntuaha
     "sourceId": "S1"
   },
   {
-    "title": "PhD Student",
+    "title": "PhD Candidate",
     "company": "National Taiwan University, CSIE",
     "period": "2023 - Present",
     "description": "Research focus on AI and machine learning applications.",
@@ -67,6 +67,16 @@ maintainer: ntuaha
 ## publications
 ```json
 [
+  {
+    "type": "Manuscript",
+    "year": "2026",
+    "title": "FORGE: Feature Optimization via Recursive Generation and Evaluation",
+    "venue": "CSIE, National Taiwan University",
+    "description": "Cheng-Yu Lin and Jyh-Shing Roger Jang. A statistical harness for LLM-based feature engineering on imbalanced tabular risk data. Code is open source.",
+    "url": "https://github.com/ntuaha/FORGE",
+    "featured": true,
+    "sourceId": "S7"
+  },
   {
     "type": "Project",
     "year": "2026",
@@ -322,6 +332,12 @@ maintainer: ntuaha
     "id": "S6",
     "title": "mario_speedrun_2026 source code",
     "url": "https://github.com/ntuaha/mario_speedrun_2026",
+    "accessed": "2026-12-25"
+  },
+  {
+    "id": "S7",
+    "title": "FORGE source code and citation",
+    "url": "https://github.com/ntuaha/FORGE",
     "accessed": "2026-12-25"
   }
 ]
