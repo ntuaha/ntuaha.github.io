@@ -65,6 +65,14 @@
   ],
   "publications": [
     {
+      "type": "Project",
+      "year": "2026",
+      "title": "Rust Runner: a Home Server on an Old iPad",
+      "description": "An ARM64 processor and Linux system calls written in Rust run Alpine Linux inside an ordinary iPad or Android app: SSH, websites, PostgreSQL, and a watch over the home network. Includes an introduction video.",
+      "url": "https://ntuaha.github.io/rust_runner/",
+      "featured": true
+    },
+    {
       "type": "Manuscript",
       "year": "2026",
       "title": "FORGE: Feature Optimization via Recursive Generation and Evaluation",

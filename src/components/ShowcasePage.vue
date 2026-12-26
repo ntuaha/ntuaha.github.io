@@ -75,6 +75,7 @@
 
 <script setup>
 import { computed, nextTick, ref } from 'vue';
+import rustRunnerImage from '../assets/showcase/rust-runner-hero.jpg';
 import marioAceImage from '../assets/showcase/mario-ace-hero.jpg';
 import stockImage from '../assets/showcase/stock-hero.jpg';
 import vicImage from '../assets/showcase/vic-hero.jpg';
@@ -113,6 +114,20 @@ import corruptionLawImage from '../assets/showcase/reading-corruption-law.jpg';
 import ahaInsightImage from '../assets/showcase/reading-aha-insight.jpg';
 
 const sites = [
+  {
+    id: 'rust-runner',
+    kind: 'Project',
+    category: 'Featured Project',
+    imageMode: 'Illustration',
+    title: 'Rust Runner',
+    description: '用 Rust 寫一顆假的處理器，讓舊 iPad 和 Android 手機跑真的 Linux，變成家裡的伺服器，還會看顧家裡的網路。',
+    url: 'https://ntuaha.github.io/rust_runner/',
+    cta: 'Open',
+    image: rustRunnerImage,
+    accent: '#ff8a3d',
+    focusPosition: 'center',
+    tags: ['Rust', 'Linux', 'iPad', 'Android']
+  },
   {
     id: 'mario-ace',
     kind: 'Research',
