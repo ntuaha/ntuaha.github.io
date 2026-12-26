@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust Runner：把舊 iPad 變成家裡的伺服器</title>
+<meta name="description" content="用 Rust 寫一顆假的處理器，在一般的 iPad 和 Android App 裡執行真的 Linux 程式：SSH、網站、PostgreSQL，還會看顧家裡的網路。">
+<link rel="alternate" hreflang="en" href="https://ntuaha.github.io/rust_runner/"><link rel="alternate" hreflang="zh-Hant" href="https://ntuaha.github.io/rust_runner/zh/">
+<link rel="canonical" href="https://ntuaha.github.io/rust_runner/zh/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ntuaha.github.io/rust_runner/zh/">
+<meta property="og:title" content="Rust Runner：把舊 iPad 變成家裡的伺服器">
+<meta property="og:description" content="用 Rust 寫一顆假的處理器，在一般的 iPad 和 Android App 裡執行真的 Linux 程式：SSH、網站、PostgreSQL，還會看顧家裡的網路。">
+<meta property="og:image" content="https://ntuaha.github.io/rust_runner/media/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#222;--mute:#5c5c5c;--soft:#f5f5f5;--line:#ddd;--link:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Jost,"Noto Sans",sans-serif;font-weight:500;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.6vw,3.5rem);margin:0 0 .5rem}h2{font-size:clamp(1.6rem,3.6vw,2.2rem);text-align:center;margin:0 0 1.2rem}h3{font-size:1.25rem;margin:0 0 .3rem}
+a{color:var(--link)}.w{max-width:960px;margin:0 auto;padding:0 20px}section{padding:3rem 0}.soft{background:var(--soft)}
+header{text-align:center;padding:3.5rem 0 2rem}.sub{font-size:1.2rem;color:var(--mute);margin:.2rem 0}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem}
+.btns a{background:#363636;color:#fff;text-decoration:none;padding:.5rem 1.15rem;border-radius:99px;font-size:1rem}.btns a:hover{background:#111}
+a:focus-visible,video:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+video,img{display:block;width:100%;height:auto;border-radius:6px}figure{margin:0}figcaption{color:var(--mute);font-size:.95rem;margin-top:.5rem}
+.teaser{max-width:760px;margin:0 auto}.teaser figcaption{text-align:center;font-size:1.05rem;color:var(--ink)}
+.rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.step{margin:0 0 2.4rem}.step p{margin:.2rem 0 .8rem}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:.97rem}th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}tr.me td{background:#fff6cc}
+code{background:#eee;padding:.05em .3em;border-radius:3px;font-size:.92em}pre{background:var(--soft);padding:1rem;overflow-x:auto;border-radius:6px;font-size:.88rem}
+.lang{text-align:right;padding-top:.8rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.92rem}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:1.6rem;align-items:start}.pics img{border:1px solid var(--line)}
+.bars{max-width:760px;margin:0 auto 1.4rem}.bars p{margin:1.1rem 0 .3rem;font-weight:600}.b{display:grid;grid-template-columns:3.6rem 1fr;align-items:center;gap:.6rem;font-size:.95rem;font-variant-numeric:tabular-nums}.b span{display:flex;align-items:center;gap:.5rem}.b i{height:.9rem;border-radius:0 4px 4px 0;background:var(--link);min-width:3px}.b.x i{background:#c2410c}
+.pics figure:first-child{grid-column:1/-1}table{min-width:0}.rail h3{margin-top:.2rem}.rail p{margin:0}
+:lang(zh-Hant) body,body:lang(zh-Hant){font-family:"Noto Sans","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="lang"><div class="w"><a href="../" lang="en">English</a> · <strong>繁體中文</strong></div></div>
+<header><div class="w">
+<h1>Rust Runner</h1>
+<p class="sub">把舊 iPad 或舊手機，變成家裡的伺服器</p>
+<p class="sub"><a href="https://ntuaha.github.io/">ntuaha</a> · 2026 年 12 月</p>
+<nav class="btns" aria-label="本頁內容">
+<a href="#video">影片（2:48）</a><a href="#how">怎麼做到的</a><a href="#features">能做什麼</a><a href="#speed">速度</a><a href="#limits">限制</a>
+</nav></div></header>
+
+<section class="soft"><div class="w"><figure class="teaser">
+<video data-auto muted loop playsinline controls preload="metadata" poster="../media/linux.jpg" src="../media/linux.mp4" aria-label="App 裡執行 Linux：SSH、Python、Node.js、PostgreSQL 和 Claude Code"></video>
+<figcaption>用 SSH 登入 iPad。Python、Node.js、PostgreSQL 和 Claude Code 都在同一個 App 裡執行，不用越獄。</figcaption>
+</figure></div></section>
+
+<section><div class="w"><h2>摘要</h2>
+<p>iPadOS 不准一般的 App 執行外面拿來的程式。所以這個 App 自己帶了一顆處理器：用 Rust 寫的 ARM64 CPU，把 Linux 程式的指令一條一條讀進來，照著做一遍。程式分不出差別。</p>
+<p>這樣一來，iPad Pro 10.5 就能跑 Alpine Linux，當家裡的小伺服器：SSH、nginx、Node.js、Python、PostgreSQL（含 PostGIS）和 DuckDB。同一顆 Rust 核心也能在 Android 手機上跑。</p>
+<p>代價是慢。同一段 Python 迴圈，Mac 要 0.05 秒，iPad 要 4.1 秒。放小網站和個人資料庫夠用，大量運算就不適合。</p>
+</div></section>
+
+<section class="soft" id="how"><div class="w"><h2>怎麼做到的</h2>
+<div class="step"><h3>1. 用軟體做一顆處理器</h3><p>App 讀一條指令，看懂它的意思，更新自己記著的暫存器和記憶體，再讀下一條。算出來的結果，和真的 ARM 處理器比對過。</p><video data-auto muted loop playsinline controls preload="none" poster="../media/cpu.jpg" src="../media/cpu.mp4" aria-label="有字幕的短片：指令一條一條讀進來執行"></video></div>
+<div class="step"><h3>2. 替 Linux 核心回答</h3><p>程式請核心開檔案、送資料時，由 App 代替核心回答。從官方網站下載的 Alpine Linux 不用修改，就能在上面執行，套件也照常安裝。</p></div>
+<div class="t"><table><thead><tr><th>層</th><th>內容</th></tr></thead><tbody>
+<tr><td>網站、資料庫、你的程式</td><td>一般的 ARM64 Linux 程式</td></tr>
+<tr><td>Alpine Linux</td><td>從官方網站下載</td></tr>
+<tr class="me"><td><strong>Rust Runner 核心</strong></td><td><strong>為這個專案用 Rust 寫的處理器和系統呼叫</strong></td></tr>
+<tr><td>iPad App／Android App</td><td>畫面、通知和網路工具，分別用 Swift 和 Java 寫</td></tr>
+<tr><td>iPadOS／Android</td><td>在 iPad Pro 10.5 和 Galaxy A14 5G 上測試</td></tr>
+</tbody></table></div></div></section>
+
+<section id="features"><div class="w"><h2>能做什麼</h2>
+<div class="rail">
+<div><h3>遠端登入</h3><p>從電腦用 SSH 連進去，也有 git、rsync 和 pip。</p></div>
+<div><h3>放網站和資料庫</h3><p>nginx、Node.js、Python、PostgreSQL（含 PostGIS）和 DuckDB。</p></div>
+<div><h3>看顧家裡的網路</h3><p>每台裝置走 Wi-Fi 還是有線、用了多少流量、連到哪些公司。</p></div>
+<div><h3>有狀況就寄信</h3><p>服務停止、空間快滿，或有裝置連到沒去過的地方。</p></div>
+<div><h3>建議網速</h3><p>每週寄報告，第一眼就是答案：100M、300M、500M 還是 1G。</p></div>
+<div><h3>認得自己在哪裡</h3><p>比對路由器、定位和附近的 Wi-Fi，找出以前保存的網路圖。</p></div>
+<div><h3>記下現場環境</h3><p>傾斜、震動、方位、氣壓和光度，知道 iPad 擺得好不好。</p></div>
+<div><h3>記錄用電</h3><p>用了多少電、做了多少事放在一起看，填上電價就換算成錢。</p></div>
+<div><h3>關掉螢幕繼續跑</h3><p>Android 照常運作，iPad 會慢一點。</p></div>
+</div></div></section>
+
+<section class="soft"><div class="w"><h2>看起來像這樣</h2>
+<p style="text-align:center">圖裡的裝置、IP、地點和用量都是虛構的。</p>
+<div class="pics">
+<figure><img loading="lazy" src="../media/map.jpg" alt="每台裝置連到哪裡：左邊是家裡的裝置，中間是伺服器，右邊是公司"><figcaption>大家連到哪裡：左邊是家裡的裝置，中間是伺服器，右邊是公司。</figcaption></figure>
+<figure><img loading="lazy" src="../media/usage.jpg" alt="最近七天的用量，建議網速 300M"><figcaption>最近七天的用量，和建議的網速：300M。</figcaption></figure>
+<figure><img loading="lazy" src="../media/place.jpg" alt="判讀地點和感測器的數值"><figcaption>這裡是保存過的哪個網路，還有感測器量到什麼。</figcaption></figure>
+</div></div></section>
+
+<section><div class="w"><h2>直接問 AI</h2>
+<p>勾選要給 AI 看的資料，再問它：有沒有資安問題？回答會邊寫邊出現，分成「要處理」「留意」「正常」。GPT 的版本和思考程度可以自己選，每則回答都會標示。</p>
+<p>它透過 Codex，使用機主自己的 ChatGPT 帳號。AI 沒有工具，只能看你勾選的資料和回答；一想做別的事，App 就會停掉它。密碼、MAC 和家裡的對外 IP 不會送出，裝置名稱預設換成代號。</p>
+<video data-auto muted loop playsinline controls preload="none" poster="../media/ai.jpg" src="../media/ai.mp4" aria-label="有字幕的短片：勾選 AI 可以看的資料，再分三類回答"></video></div></section>
+
+<section class="soft" id="speed"><div class="w"><h2>有多慢？</h2>
+<div class="bars"><p>Python 迴圈 200 萬次</p><div class="b"><b>Mac</b><span><i style="width:1.0%"></i>0.05 秒</span></div><div class="b x"><b>iPad</b><span><i style="width:80.0%"></i>4.1 秒</span></div>
+<p>SQLite 寫入 10 萬筆</p><div class="b"><b>Mac</b><span><i style="width:1.0%"></i>0.05 秒</span></div><div class="b x"><b>iPad</b><span><i style="width:80.0%"></i>4.1 秒</span></div>
+<p>Node.js 迴圈 5000 萬次</p><div class="b"><b>Mac</b><span><i style="width:1.0%"></i>0.05 秒</span></div><div class="b x"><b>iPad</b><span><i style="width:31.2%"></i>1.6 秒</span></div>
+<p>SHA-256 算 50 MB</p><div class="b"><b>Mac</b><span><i style="width:0.4%"></i>0.02 秒</span></div><div class="b x"><b>iPad</b><span><i style="width:9.8%"></i>0.5 秒</span></div>
+</div>
+<p>2026 年 12 月 25 日實測，Mac 是 M2 Pro。Galaxy A14 5G 跑單一程式，大約是這台 iPad 的一半速度。iPad 上的 nginx 每秒可以送出約 540 次靜態網頁。</p>
+<div class="t"><table><thead><tr><th>用途</th><th>例子</th></tr></thead><tbody>
+<tr><td>適合</td><td>小網站、個人資料庫、排程、看顧家裡的網路</td></tr>
+<tr><td>不適合</td><td>編譯大型專案、跑 AI 模型、大量運算、Docker</td></tr>
+</tbody></table></div></div></section>
+
+<section id="limits"><div class="w"><h2>安全、AI 使用與限制</h2>
+<ul><li>SSH 只收金鑰，不收密碼，也不能直接用 root 登入。</li>
+<li>路由器和信箱的密碼放在 iPad 的鑰匙圈或 Android 的金鑰庫，Linux 裡的程式讀不到。</li>
+<li>看得到裝置連到哪裡，看不到內容。跟別人同住的話，請先告訴對方。</li>
+<li>每台裝置的流量和頻段要有 ASUS 路由器才看得到，每個網站的流量是推算的。</li>
+<li>iPad 要接電源，App 要開著。資料都在 App 裡，刪掉 App 就沒了。</li>
+<li>這是個人專案，沒有在 App Store 上架，原始碼不公開。</li>
+<li><strong>使用 AI 協助製作。</strong>Claude Code 依 ntuaha 的指示，協助寫 Rust 核心、兩個 App、影片和這個網頁。</li>
+</ul></div></section>
+
+<section class="soft" id="video"><div class="w"><h2>看介紹影片（2:48）</h2>
+<p style="text-align:center">中文旁白（AI 語音）和字幕。</p>
+<video controls playsinline preload="none" poster="../media/poster.jpg" src="../media/intro.mp4" aria-label="中文介紹影片"></video></div></section>
+<footer><div class="w">這是非官方的個人專案，和 Apple、Google、Samsung、OpenAI、Alpine Linux 都沒有關係，名稱屬於各自的所有者。版面參考 <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting</a> 的專案頁。</div></footer>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const v = document.querySelectorAll('video[data-auto]');
+if (still || !('IntersectionObserver' in window)) v.forEach(x => x.controls = true);
+else { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => { e.target.controls = true; }); else e.target.pause(); }), { threshold: .35 }); v.forEach(x => o.observe(x)); }
+</script>
+</body></html>

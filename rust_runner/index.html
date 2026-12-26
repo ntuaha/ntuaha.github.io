@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust Runner: a Home Server on an Old iPad</title>
+<meta name="description" content="A processor written in Rust runs real Linux programs inside an ordinary iPad or Android app: SSH, websites, PostgreSQL, and a watch over the home network.">
+<link rel="alternate" hreflang="en" href="https://ntuaha.github.io/rust_runner/"><link rel="alternate" hreflang="zh-Hant" href="https://ntuaha.github.io/rust_runner/zh/">
+<link rel="canonical" href="https://ntuaha.github.io/rust_runner/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ntuaha.github.io/rust_runner/">
+<meta property="og:title" content="Rust Runner: a Home Server on an Old iPad">
+<meta property="og:description" content="A processor written in Rust runs real Linux programs inside an ordinary iPad or Android app: SSH, websites, PostgreSQL, and a watch over the home network.">
+<meta property="og:image" content="https://ntuaha.github.io/rust_runner/media/social.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#222;--mute:#5c5c5c;--soft:#f5f5f5;--line:#ddd;--link:#1f5fbf}
+*{box-sizing:border-box}body{margin:0;font:17px/1.65 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Jost,"Noto Sans",sans-serif;font-weight:500;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.6vw,3.5rem);margin:0 0 .5rem}h2{font-size:clamp(1.6rem,3.6vw,2.2rem);text-align:center;margin:0 0 1.2rem}h3{font-size:1.25rem;margin:0 0 .3rem}
+a{color:var(--link)}.w{max-width:960px;margin:0 auto;padding:0 20px}section{padding:3rem 0}.soft{background:var(--soft)}
+header{text-align:center;padding:3.5rem 0 2rem}.sub{font-size:1.2rem;color:var(--mute);margin:.2rem 0}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.4rem}
+.btns a{background:#363636;color:#fff;text-decoration:none;padding:.5rem 1.15rem;border-radius:99px;font-size:1rem}.btns a:hover{background:#111}
+a:focus-visible,video:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+video,img{display:block;width:100%;height:auto;border-radius:6px}figure{margin:0}figcaption{color:var(--mute);font-size:.95rem;margin-top:.5rem}
+.teaser{max-width:760px;margin:0 auto}.teaser figcaption{text-align:center;font-size:1.05rem;color:var(--ink)}
+.rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.step{margin:0 0 2.4rem}.step p{margin:.2rem 0 .8rem}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;font-size:.97rem}th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600}td.n{white-space:nowrap;font-variant-numeric:tabular-nums}tr.me td{background:#fff6cc}
+code{background:#eee;padding:.05em .3em;border-radius:3px;font-size:.92em}pre{background:var(--soft);padding:1rem;overflow-x:auto;border-radius:6px;font-size:.88rem}
+.lang{text-align:right;padding-top:.8rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--mute);font-size:.92rem}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:1.6rem;align-items:start}.pics img{border:1px solid var(--line)}
+.bars{max-width:760px;margin:0 auto 1.4rem}.bars p{margin:1.1rem 0 .3rem;font-weight:600}.b{display:grid;grid-template-columns:3.6rem 1fr;align-items:center;gap:.6rem;font-size:.95rem;font-variant-numeric:tabular-nums}.b span{display:flex;align-items:center;gap:.5rem}.b i{height:.9rem;border-radius:0 4px 4px 0;background:var(--link);min-width:3px}.b.x i{background:#c2410c}
+.pics figure:first-child{grid-column:1/-1}table{min-width:0}.rail h3{margin-top:.2rem}.rail p{margin:0}
+:lang(zh-Hant) body,body:lang(zh-Hant){font-family:"Noto Sans","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="lang"><div class="w"><strong>English</strong> · <a href="zh/" lang="zh-Hant">繁體中文</a></div></div>
+<header><div class="w">
+<h1>Rust Runner</h1>
+<p class="sub">An old iPad or Android phone, turned into a home server</p>
+<p class="sub"><a href="https://ntuaha.github.io/">ntuaha</a> · December 2026</p>
+<nav class="btns" aria-label="On this page">
+<a href="#video">Video (2:48)</a><a href="#how">How it works</a><a href="#features">What it does</a><a href="#speed">Speed</a><a href="#limits">Limits</a>
+</nav></div></header>
+
+<section class="soft"><div class="w"><figure class="teaser">
+<video data-auto muted loop playsinline controls preload="metadata" poster="media/linux.jpg" src="media/linux.mp4" aria-label="The app running Linux: SSH, Python, Node.js, PostgreSQL and Claude Code"></video>
+<figcaption>Logging in to an old iPad over SSH. Python, Node.js, PostgreSQL and Claude Code all run inside one app, with no jailbreak.</figcaption>
+</figure></div></section>
+
+<section><div class="w"><h2>Abstract</h2>
+<p>iPadOS does not let an ordinary app run programs that come from outside. So this app brings its own processor: an ARM64 CPU written in Rust that reads a Linux program one instruction at a time and does what each one says. The program cannot tell the difference.</p>
+<p>With that, an iPad Pro 10.5 runs Alpine Linux and works as a small home server: SSH, nginx, Node.js, Python, PostgreSQL with PostGIS, and DuckDB. The same Rust core also runs on an Android phone.</p>
+<p>The price is speed. A Python loop that takes a Mac 0.05 seconds takes the iPad 4.1. That is fine for a small website or a personal database, and wrong for heavy work.</p>
+</div></section>
+
+<section class="soft" id="how"><div class="w"><h2>How it works</h2>
+<div class="step"><h3>1. A processor made of software</h3><p>The app fetches an instruction, works out what it means, updates its own copy of the registers and memory, and moves on. Its results were compared with those of a real ARM processor.</p><video data-auto muted loop playsinline controls preload="none" poster="media/cpu.jpg" src="media/cpu.mp4" aria-label="Captioned clip: four instructions being read and carried out one at a time"></video></div>
+<div class="step"><h3>2. A Linux kernel made of answers</h3><p>When a program asks the kernel to open a file or send data, the app answers in the kernel's place. Alpine Linux, downloaded from its official site, runs on top unchanged, along with its packages.</p></div>
+<div class="t"><table><thead><tr><th>Layer</th><th>What it is</th></tr></thead><tbody>
+<tr><td>Websites, databases, your programs</td><td>Ordinary ARM64 Linux programs</td></tr>
+<tr><td>Alpine Linux</td><td>Downloaded from the official site</td></tr>
+<tr class="me"><td><strong>Rust Runner core</strong></td><td><strong>Processor and system calls, written in Rust for this project</strong></td></tr>
+<tr><td>iPad app / Android app</td><td>Screens, notifications and network tools, in Swift and in Java</td></tr>
+<tr><td>iPadOS / Android</td><td>Tested on an iPad Pro 10.5 and a Galaxy A14 5G</td></tr>
+</tbody></table></div></div></section>
+
+<section id="features"><div class="w"><h2>What it does</h2>
+<div class="rail">
+<div><h3>Remote login</h3><p>SSH from a computer, with git, rsync and pip.</p></div>
+<div><h3>Websites and databases</h3><p>nginx, Node.js, Python, PostgreSQL with PostGIS, DuckDB.</p></div>
+<div><h3>Watches the home network</h3><p>Who is on Wi-Fi or cable, how much each device uses, and which companies it talks to.</p></div>
+<div><h3>Sends an email</h3><p>When a service stops, the disk fills up, or a device contacts somewhere it never has before.</p></div>
+<div><h3>Picks an internet plan</h3><p>A weekly report that starts with one answer: 100M, 300M, 500M or 1G.</p></div>
+<div><h3>Knows where it is</h3><p>Matches the router, location and nearby Wi-Fi with network maps it saved before.</p></div>
+<div><h3>Reads its surroundings</h3><p>Tilt, vibration, direction, air pressure and light, so you know how the iPad is placed.</p></div>
+<div><h3>Counts electricity</h3><p>Power used next to work done, converted to money if you enter a price.</p></div>
+<div><h3>Runs with the screen off</h3><p>On Android and, more slowly, on the iPad.</p></div>
+</div></div></section>
+
+<section class="soft"><div class="w"><h2>What it looks like</h2>
+<p style="text-align:center">The app is in Traditional Chinese. Every device, address, place and number in these pictures is made up.</p>
+<div class="pics">
+<figure><img loading="lazy" src="media/map.jpg" alt="Where every device connects: home devices on the left, servers in the middle, companies on the right"><figcaption>Where everyone connects. Home devices on the left, servers in the middle, companies on the right.</figcaption></figure>
+<figure><img loading="lazy" src="media/usage.jpg" alt="Traffic of the last seven days with a suggested plan of 300M"><figcaption>Seven days of traffic, and the suggested plan: 300M.</figcaption></figure>
+<figure><img loading="lazy" src="media/place.jpg" alt="The place check and the sensor readings"><figcaption>Which saved network this is, and what the sensors say.</figcaption></figure>
+</div></div></section>
+
+<section><div class="w"><h2>Ask an AI about your network</h2>
+<p>Tick what the AI may see, then ask: is anything here a security problem? The answer appears as it is written, sorted into "deal with", "keep an eye on" and "normal". You choose the GPT version and how hard it thinks, and each answer is labelled with both.</p>
+<p>It uses Codex with the owner's own ChatGPT account. The AI has no tools: it can read what you ticked and reply, and that is all. If it tries to do anything else, the app stops it. Passwords, MAC addresses and the home's public IP are never included, and device names are replaced by codes by default.</p>
+<video data-auto muted loop playsinline controls preload="none" poster="media/ai.jpg" src="media/ai.mp4" aria-label="Captioned clip: choosing what the AI may see, then its answer in three groups"></video></div></section>
+
+<section class="soft" id="speed"><div class="w"><h2>How slow is it?</h2>
+<div class="bars"><p>Python loop, 2 million rounds</p><div class="b"><b>Mac</b><span><i style="width:1.0%"></i>0.05 s</span></div><div class="b x"><b>iPad</b><span><i style="width:80.0%"></i>4.1 s</span></div>
+<p>SQLite, writing 100,000 rows</p><div class="b"><b>Mac</b><span><i style="width:1.0%"></i>0.05 s</span></div><div class="b x"><b>iPad</b><span><i style="width:80.0%"></i>4.1 s</span></div>
+<p>Node.js loop, 50 million rounds</p><div class="b"><b>Mac</b><span><i style="width:1.0%"></i>0.05 s</span></div><div class="b x"><b>iPad</b><span><i style="width:31.2%"></i>1.6 s</span></div>
+<p>SHA-256 of 50 MB</p><div class="b"><b>Mac</b><span><i style="width:0.4%"></i>0.02 s</span></div><div class="b x"><b>iPad</b><span><i style="width:9.8%"></i>0.5 s</span></div>
+</div>
+<p>Measured on 25 December 2026 against a Mac with an M2 Pro. A Galaxy A14 5G runs a single program at about half the iPad's speed. For static pages, nginx on the iPad serves about 540 requests a second.</p>
+<div class="t"><table><thead><tr><th>Use</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Suits</td><td>Small websites, a personal database, scheduled jobs, watching a home network</td></tr>
+<tr><td>Does not suit</td><td>Compiling large projects, running AI models, heavy computing, Docker</td></tr>
+</tbody></table></div></div></section>
+
+<section id="limits"><div class="w"><h2>Security, AI use and limits</h2>
+<ul><li>SSH accepts keys only: no passwords, no direct root login.</li>
+<li>Router and mail passwords are kept in the iPad Keychain or the Android Keystore, where programs inside Linux cannot read them.</li>
+<li>It sees where devices connect, not what they send. If you share your home, tell the others first.</li>
+<li>Traffic and Wi-Fi band for each device need an ASUS router. Traffic per website is an estimate.</li>
+<li>The iPad must stay plugged in with the app open. Everything lives inside the app, so deleting the app deletes the data.</li>
+<li>This is a personal project. It is not in the App Store, and the source code is not public.</li>
+<li><strong>Made with AI assistance.</strong> Claude Code, directed by ntuaha, helped write the Rust core, both apps, the video and this page.</li>
+</ul></div></section>
+
+<section class="soft" id="video"><div class="w"><h2>Watch the introduction (2:48)</h2>
+<p style="text-align:center">Narrated in Mandarin (AI-generated voice), with Chinese captions.</p>
+<video controls playsinline preload="none" poster="media/poster.jpg" src="media/intro.mp4" aria-label="Introduction video in Mandarin"></video></div></section>
+<footer><div class="w">An unofficial personal project, not affiliated with Apple, Google, Samsung, OpenAI or Alpine Linux. Names belong to their owners. Page layout inspired by the <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting</a> project page.</div></footer>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const v = document.querySelectorAll('video[data-auto]');
+if (still || !('IntersectionObserver' in window)) v.forEach(x => x.controls = true);
+else { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.play().catch(() => { e.target.controls = true; }); else e.target.pause(); }), { threshold: .35 }); v.forEach(x => o.observe(x)); }
+</script>
+</body></html>
